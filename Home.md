@@ -4,13 +4,15 @@ HttpRequest.put("http://some.api.com/rest/endpoint")
   .setHeader("Content-Type", "application/json")
   .appendToBody("{\"message\":\"Goodbye World!\"}")
   .send();
-
+```
+```java
 // More Verbose Post
 HttpResponse response = new HttpRequest(HttpRequest.Method.POST, "http://some.api.com/form/handler.php")
   .setHeader("Content-Type", "application/x-www-form-urlencoded")
   .appendToBody("username=derptastic&password=whyareyoudoingthis")
   .send();
-
+```
+```java
 // Why so verbose
 final HttpRequest request;
 final HttpResponse response;
