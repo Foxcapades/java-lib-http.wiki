@@ -1,19 +1,21 @@
+### Simple
 ```java
-// Simple Put
 HttpRequest.put("http://some.api.com/rest/endpoint")
   .setHeader("Content-Type", "application/json")
   .appendToBody("{\"message\":\"Goodbye World!\"}")
   .send();
 ```
+
+### Verbose
 ```java
-// More Verbose Post
 HttpResponse response = new HttpRequest(HttpRequest.Method.POST, "http://some.api.com/form/handler.php")
   .setHeader("Content-Type", "application/x-www-form-urlencoded")
   .appendToBody("username=derptastic&password=whyareyoudoingthis")
   .send();
 ```
+
+### Extreme
 ```java
-// Why so verbose
 final HttpRequest request;
 final HttpResponse response;
 final JsonThing json;
@@ -21,7 +23,7 @@ final JsonThing json;
 request = new HttpRequest(HttRequest.Method.PUT, "http://a.place.com/on/the/internet");
 
 request.setHeader("Content-Type", "application/json");
-request.setBody(json);
+request.getBody().append(json);
 
 // Java 8 Error Handling
 request.addErrorHandler((request, error) -> System.out.println("Something happened"));
